@@ -1,0 +1,72 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Trang-1" id="rEJRxobVBo61PaiZaSjA">
+    <mxGraphModel dx="1613" dy="923" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="biGeybMS5Y-jQTU1P1MS-11" edge="1" parent="1" source="biGeybMS5Y-jQTU1P1MS-1" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=13;endSize=9;strokeWidth=4;fillColor=#1ba1e2;strokeColor=#006EAF;" target="biGeybMS5Y-jQTU1P1MS-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="biGeybMS5Y-jQTU1P1MS-19" edge="1" parent="1" source="biGeybMS5Y-jQTU1P1MS-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;strokeWidth=5;" target="biGeybMS5Y-jQTU1P1MS-4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="154" y="543.5" />
+              <mxPoint x="1016" y="543.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="biGeybMS5Y-jQTU1P1MS-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;line-height: 160%;&quot;&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;&lt;b&gt;Thiết bị IoT&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;(ESP32)&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;IP:DHCP 10.42.0.x&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;Cảm biến: Giả lập + LED (GPIO2)&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;MQTT Client (Luồng B)&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;CoAP Client: POST/telemetry&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;CoAP Server: /actuatỏ/led,\time&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;Bộ đếm nguồn và mốc thời gian&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="227" width="306" x="1" y="194" as="geometry" />
+        </mxCell>
+        <mxCell id="biGeybMS5Y-jQTU1P1MS-12" edge="1" parent="1" source="biGeybMS5Y-jQTU1P1MS-2" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=12;endSize=12;strokeWidth=4;fillColor=#f0a30a;strokeColor=#BD7000;" target="biGeybMS5Y-jQTU1P1MS-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="biGeybMS5Y-jQTU1P1MS-13" edge="1" parent="1" source="biGeybMS5Y-jQTU1P1MS-2" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=12;strokeWidth=4;fillColor=#1ba1e2;strokeColor=#006EAF;" target="biGeybMS5Y-jQTU1P1MS-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="biGeybMS5Y-jQTU1P1MS-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;div style=&quot;line-height: 160%;&quot;&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;&lt;b&gt;GATEWAY&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;(PC Linux)&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;Wifi: 10.42.0.1/24 (Hotspot + NAT)&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;Ethernet: 192.168.100.1/24&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;Bridge CoAP &amp;lt;=&amp;gt; MQTT&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;(FIFO 500 mẫu)&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;NTP Server (Chrony)&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;Wireshark/tcpdump &amp;amp; tc netem&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="227" width="306" x="432" y="194" as="geometry" />
+        </mxCell>
+        <mxCell id="biGeybMS5Y-jQTU1P1MS-14" edge="1" parent="1" source="biGeybMS5Y-jQTU1P1MS-4" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=12;strokeWidth=4;fillColor=#f0a30a;strokeColor=#BD7000;" target="biGeybMS5Y-jQTU1P1MS-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="biGeybMS5Y-jQTU1P1MS-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;div style=&quot;line-height: 160%;&quot;&gt;&lt;b&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;SERVER&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;(PC)&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;IP: 192.168.100.2/24&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;Mosquitto Broker (1883)&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;Logger (Qos 2, Clean Session=0)&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;Gửi lệnh và nhận kết quả&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px; line-height: 160%;&quot;&gt;Đồng bộ giờ (chrony)&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="227" width="306" x="863" y="194" as="geometry" />
+        </mxCell>
+        <mxCell id="biGeybMS5Y-jQTU1P1MS-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;Gây lỗi&lt;/b&gt; (tc netem):&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;&amp;nbsp;mất gói 10%, đứt mạng 60s&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="182" x="712" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="biGeybMS5Y-jQTU1P1MS-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;Gây lỗi&lt;/b&gt; (tc netem):&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;&amp;nbsp;mất gói 10-20%, trễ 50ms&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="182" x="277" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="biGeybMS5Y-jQTU1P1MS-15" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;&lt;b&gt;A: MQTT&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;QoS 1 (TCP)&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="82" x="755" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="biGeybMS5Y-jQTU1P1MS-16" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;&lt;b&gt;A: CoAP&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;POST (UDP)&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="82" x="320" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="biGeybMS5Y-jQTU1P1MS-17" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;&lt;b&gt;C: Lệnh&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;(CoAP PUT CON)&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="46" width="110" x="313" y="381" as="geometry" />
+        </mxCell>
+        <mxCell id="biGeybMS5Y-jQTU1P1MS-18" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;&lt;b&gt;C: Lệnh&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;(MQTT QoS 1)&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="46" width="110" x="748" y="381" as="geometry" />
+        </mxCell>
+        <mxCell id="biGeybMS5Y-jQTU1P1MS-23" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;curved=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;strokeWidth=5;" target="biGeybMS5Y-jQTU1P1MS-2" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="585" y="543.33" as="sourcePoint" />
+            <mxPoint x="596" y="361" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="biGeybMS5Y-jQTU1P1MS-24" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b&gt;B: MQTT gửi thẳng tới Server (TCP, QoS 0/1/2) - Gateway chỉ NAT, không xử lý&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="590" x="290" y="554" as="geometry" />
+        </mxCell>
+        <mxCell id="biGeybMS5Y-jQTU1P1MS-25" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;WIFI Hotspot&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;(10.42.0.0/24).&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="128" x="304" y="71" as="geometry" />
+        </mxCell>
+        <mxCell id="biGeybMS5Y-jQTU1P1MS-27" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;Ethernet tĩnh&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;(192.168.100.0/24).&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="128" x="739" y="71" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
