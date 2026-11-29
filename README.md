@@ -23,24 +23,22 @@
 * **Thiết bị IoT:** ESP32 DevKit V1 (30 chân, chip nạp CP2102).
 * **Cảm biến:** Giả lập giá trị đo nhiệt độ trong firmware ESP-IDF (chu kỳ 1 mẫu/giây).
 * **Actuator:** Đèn LED tích hợp trên bo mạch (GPIO 2).
-* **Kết nối Uplink (Gateway ↔ Server):** Cáp Ethernet tĩnh theo Phụ lục A.1 *(nếu dùng điện thoại USB tethering theo Phụ lục A.2 thì sửa lại mục này)*.
+* **Kết nối Uplink (Gateway ↔ Server):** Cáp Ethernet tĩnh theo Phụ lục A.1 
 
 ### Phiên bản phần mềm
-*(Cập nhật lại số phiên bản chính xác sau khi cài xong trên máy thực tế)*
 * **ESP32 (Firmware):**
-  * ESP-IDF: `v5.x.x`
-  * `esp-mqtt`: tích hợp theo ESP-IDF `v5.x.x`
-  * `espressif/coap` (`libcoap`): `vX.X.X` *(cập nhật ở Mốc M2)*
-* **PC Gateway (Linux):**
+  * ESP-IDF: `v5.4.5`
+  * `esp-mqtt`: tích hợp theo ESP-IDF `v5.4.5`
+  * `espressif/coap` (`libcoap`): *(cập nhật ở Mốc M2)*
+* **PC Server & Môi trường kiểm thử M1 (Windows):**
+  * Hệ điều hành: Windows 10 (Build `19045.7663`) *(Bản M1 chạy kiểm thử trực tiếp qua Mobile Hotspot trên Windows; sẽ chuyển sang PC Gateway Ubuntu LTS ở Mốc M2)*
+  * Mosquitto Broker: `v2.1.4`
+  * Python: `3.15.2`
+  * `paho-mqtt`: `v2.2.0`
+  * Công cụ bắt gói: `Wireshark`
+* **PC Gateway (Linux - dự kiến Mốc M2):**
   * Hệ điều hành: Ubuntu `22.04` / `24.04` LTS
-  * Python: `3.x.x`
-  * `paho-mqtt`: `vX.X.X`
-  * `aiocoap`: `vX.X.X` *(cập nhật ở Mốc M2)*
-  * Công cụ mạng & đồng bộ giờ: `chrony`, `Wireshark` / `tcpdump`, `iproute2`, `ethtool`
-* **PC Server:**
-  * Mosquitto Broker: `v2.x.x`
-  * Python: `3.x.x`, `paho-mqtt`: `vX.X.X`
-
+  * `aiocoap`, `chrony`, `tcpdump`, `iproute2`, `ethtool`: *(cập nhật ở Mốc M2)*
 ---
 
 ## 3. Nguồn mã tham khảo
@@ -56,15 +54,28 @@
 ---
 
 ## 5. Hướng dẫn chạy lại (Mốc M1)
-1. **Thiết lập mạng & thời gian:** Cấu hình Wi-Fi Hotspot (`10.42.0.1/24`), Ethernet tĩnh (`192.168.100.1/24` – `192.168.100.2/24`) và đồng bộ `chrony` theo Phụ lục A.1.
-2. **Khởi chạy Server:**
-   ```bash
-   sudo mosquitto -c server/mosquitto.conf -v
-   python3 server/logger.py
-   ```
-3. **Biên dịch và nạp ESP32:**
-   ```bash
-   cd firmware
+
+*(Phiên bản M1 chạy kiểm thử trực tiếp trên Windows 10 qua Mobile Hotspot; mô hình PC Gateway Ubuntu LTS với `chrony` và `netem` sẽ được triển khai ở Mốc M2).*
+
+1. **Thiết lập mạng & tường lửa (Windows):**
+   * Bật **Mobile Hotspot** (băng tần **2.4 GHz**, SSID: `EE4266-g06`, IP mặc định: `192.168.137.1`).
+   * Mở cổng `1883` trên Windows Firewall (chạy Command Prompt bằng quyền Administrator):
+     ```cmd
+     netsh advfirewall firewall add rule name="MQTT 1883" dir=in action=allow protocol=TCP localport=1883
+     ```
+
+2. **Khởi chạy Server (mở 2 cửa sổ Command Prompt tại thư mục gốc dự án):**
+   * Cửa sổ 1 — Chạy Mosquitto Broker:
+     ```cmd
+     "C:\Program Files\mosquitto\mosquitto.exe" -c server\mosquitto.conf -v
+     ```
+   * Cửa sổ 2 — Chạy Logger (trỏ về `192.168.137.1:1883`, lưu log vào `server/m1_raw_log.jsonl`):
+     ```cmd
+     python server\logger.py
+     ```
+
+3. **Biên dịch và nạp ESP32 (mở ESP-IDF 5.4 CMD):**
+   ```cmd
+   cd firmware\esp32_mqtt_m1
    idf.py set-target esp32
-   idf.py build flash monitor
-   ```
+   idf.py -p COM5 flash monitor
