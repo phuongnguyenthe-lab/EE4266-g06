@@ -81,3 +81,63 @@ Mọi mẫu đo truyền trên hệ thống (dù qua Luồng A CoAP hay Luồng 
 * **Cơ chế Retained kết hợp LWT trên Topic trạng thái:** 
   * Cờ **Retained** đảm bảo Broker luôn lưu trữ bản tin trạng thái hoạt động gần nhất (`online`), giúp bất kỳ bên giám sát nào khi vừa kết nối vào mạng đều nắm bắt ngay trạng thái hiện hành của thiết bị mà không cần chờ đợi chu kỳ gửi tiếp theo.
   * Cấu hình **LWT (Last Will and Testament)** với tải trọng `offline` kết hợp với tham số `Keep Alive` (cấu hình 10 giây ở Mốc M1) đảm bảo rằng Broker sẽ tự động công bố bản tin báo mất kết nối nếu ESP32 gặp sự cố phần cứng hoặc đứt mạng đột ngột mà không kịp gửi gói ngắt kết nối `DISCONNECT` hợp lệ.
+
+  ---
+
+## 5. Minh chứng kiểm thử và phân tích gói tin (Mốc M1)
+
+Tệp bắt gói thô được lưu tại `docs/m1_mqtt_capture.pcapng` (bắt trên giao diện Mobile Hotspot giữa ESP32 `192.168.137.177` và Broker `192.168.137.1`, cổng TCP `1883`).
+
+### 5.0. Thiết lập kết nối (CONNECT / CONNACK), khai báo LWT và trạng thái Retained
+![Minh chứng gói tin MQTT CONNECT, CONNACK và status online](images/connect_connack.PNG)
+
+* **Frame 23 (ESP32 → Broker) — `Connect Command` (116 bytes):**
+  * **Header Flags:** `0x10` (`Message Type = 1` – Connect Command), giao thức `MQTT v3.1.1 (4)`.
+  * **Connect Flags:** `0x2e` (nhị phân `0010 1110`): `Will Flag = 1`, `Will QoS = 1`, `Will Retain = 1`, `Clean Session = 1`.
+  * **Keep Alive:** `10` giây.
+  * **Khai báo LWT & Client ID (quan sát ở khung Hex/ASCII):** Client ID `ESP32_30DF18`, Will Topic `ee4266/g06/esp32-1/status`, Will Message `offline`.
+* **Frame 26 (Broker → ESP32) — `Connect Ack` (58 bytes):** Broker chấp nhận kết nối từ ESP32.
+* **Frame 27 – 28 — Trạng thái `online` (Retained, QoS 1):** Ngay sau khi kết nối thành công, ESP32 gửi `Publish Message (id=12810)` lên topic `ee4266/g06/esp32-1/status` (91 bytes) và nhận `Publish Ack (id=12810)` (58 bytes) từ Broker.
+
+### 5.1. Luồng truyền tin QoS 0 và cặp Keep Alive (PINGREQ / PINGRESP)
+![Minh chứng gói tin MQTT QoS 0 và PINGREQ/PINGRESP](images/qos0.PNG)
+
+* **Phân tích gói tin (Frame 49):**
+  * **Header Flags:** `0x30` (`Message Type = 3` – Publish Message, `DUP = 0`, `QoS = 0` – *At most once delivery*, `Retain = 0`).
+  * **Topic:** `ee4266/g06/esp32-1/sensor/temp`, độ dài gói 161 bytes.
+  * **Payload JSON (đủ 6 trường):** `{"run":"M1-TEST-r1","dev":"esp32-1","boot":12,"seq":6,"ts":7552,"v":27.6}`.
+  * **Cơ chế:** Không có trường `Message Identifier` và Broker không gửi gói xác nhận (Fire and Forget).
+* **Keep Alive:** Các cặp `Ping Request` (Frame 46, 59) và `Ping Response` (Frame 47, 60) dài 56 bytes xác nhận kết nối TCP vẫn duy trì ổn định.
+
+### 5.2. Luồng truyền tin QoS 1 (Bắt tay 2 bước)
+![Minh chứng gói tin MQTT QoS 1](images/qos1.PNG)
+
+* **Phân tích chuỗi gói tin (Frame 62 – 63):**
+  * **Frame 62 (ESP32 → Broker):** `Publish Message (id=17397)`, `Header Flags = 0x32` (`QoS = 1` – *At least once delivery*), mang mẫu `seq: 11`, `boot: 12`, `v: 27.1` (165 bytes, tăng 4 bytes so với QoS 0 do có thêm 2 bytes `Message Identifier` và thay đổi độ dài chữ số `seq`/`ts`).
+  * **Frame 63 (Broker → ESP32):** `Publish Ack (id=17397)` (58 bytes), xác nhận Broker đã nhận được bản tin có cùng `Message Identifier = 17397`.
+
+### 5.3. Luồng truyền tin QoS 2 (Bắt tay 4 bước)
+![Minh chứng gói tin MQTT QoS 2](images/qos2.PNG)
+
+* **Phân tích chuỗi 4 bước cho `Message Identifier = 28805` (mẫu `seq: 21`, `boot: 12`, `v: 27.1`):**
+  1. **Frame 94 (ESP32 → Broker):** `Publish Message (id=28805)`, `Header Flags = 0x34` (`QoS = 2` – *Exactly once delivery*, 165 bytes).
+  2. **Frame 95 (Broker → ESP32):** `Publish Received (id=28805)` (`PUBREC`, 58 bytes).
+  3. **Frame 96 (ESP32 → Broker):** `Publish Release (id=28805)` (`PUBREL`, 58 bytes).
+  4. **Frame 97 (Broker → ESP32):** `Publish Complete (id=28805)` (`PUBCOMP`, 58 bytes), kết thúc chu trình giao nhận đúng một lần.
+
+### 5.4. Kiểm chứng cơ chế Last Will and Testament (LWT) trên Logger
+![Minh chứng Logger nhận bản tin LWT offline](images/lwt_offline.PNG)
+
+* **Kịch bản kiểm thử:** Thiết lập `Keep Alive = 10 s`, LWT topic `ee4266/g06/esp32-1/status` với payload `offline` (`QoS 1`, `Retain = 1`), sau đó rút nguồn đột ngột ESP32.
+* **Kết quả ghi nhận trên `server/logger.py`:**
+  * Bản tin dữ liệu cuối cùng (`seq: 41`) nhận lúc `t_recv_ms = 1795939164119`.
+  * Bản tin LWT `{"topic": "ee4266/g06/esp32-1/status", "qos": 1, "payload": "offline"}` được Broker phát và Logger nhận lúc `t_recv_ms = 1795939179303`.
+  * **Thời gian phát hiện mất kết nối:** $1795939179303 - 1795939164119 = 15.184\text{ ms} \approx 15,18\text{ s}$, khớp chính xác với quy định $1,5 \times \text{Keep Alive}$ ($1,5 \times 10\text{ s} = 15\text{ s}$) của chuẩn MQTT 3.1.1.
+
+  ### 5.5. Kiểm chứng Logger (SUBACK QoS 2, bản tin Retained và định dạng log thô)
+![Minh chứng Logger nhận SUBACK QoS 2 và bản tin Retained online](images/suback.png)
+
+* **Xác nhận `SUBACK` (F7):** Khi `server/logger.py` đăng ký `ee4266/g06/#` với `Clean Session = 0` và Client ID cố định, Broker trả về `SUBACK granted_qos=[ReasonCode(Suback, 'Granted QoS 2')]`.
+* **Kiểm chứng cờ `Retain`:** Ngay sau khi `logger.py` kết nối và đăng ký thành công (dù ESP32 đã kết nối từ trước), Broker lập tức gửi lại bản tin trạng thái lưu sẵn:
+  `{"t_recv_ms": 1795938294165, "topic": "ee4266/g06/esp32-1/status", "qos": 1, "dup": false, "retain": true, "payload": "online"}`.
+* **Ghi log thô:** Mọi bản tin dữ liệu (`seq: 256` trở đi, `boot: 6`, `qos: 2`) đều được ghi đầy đủ 6 trường metadata (`t_recv_ms`, `topic`, `qos`, `dup`, `retain`, `payload`) vào file `server/m1_raw_log.jsonl`.
